@@ -1,0 +1,26 @@
+# Installed by `gh trust init`. Docs: https://github.com/octobooth/gh-trust
+name: gh-trust
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+  pull_request_review:
+    types: [submitted, dismissed]
+  push:
+    branches: [$default-branch]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+  checks: read
+  statuses: read
+jobs:
+  trust:
+    uses: octobooth/gh-trust/.github/workflows/gh-trust.yml@main
+    with:
+      max-risk: medium
+      soc2-fail-on: "critical"
+      disable-auto-merge: false
+    secrets: inherit
+
