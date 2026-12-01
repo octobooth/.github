@@ -1,0 +1,6 @@
+{
+  "name": "gh-trust: SOC2 scan & agent PR gate",
+  "description": "Scan for SOC2 compliance risks and block auto-merge of risky AI-agent pull requests.",
+  "iconName": "octicon shield-check",
+  "categories": ["Security", "Code scanning"]
+}
